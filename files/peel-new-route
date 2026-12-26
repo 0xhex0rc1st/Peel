@@ -1,0 +1,3 @@
+#!/bin/sh
+# no desktop notifications; the exit status tells whether it worked
+exec sudo /usr/local/sbin/peel-ctl new-route >/dev/null 2>&1

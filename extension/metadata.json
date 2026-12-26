@@ -1,0 +1,7 @@
+{
+  "uuid": "peel@local",
+  "name": "Peel",
+  "description": "New Tor route, bridge and exit-country control, Tor on/off switch",
+  "shell-version": ["45", "46", "47", "48"],
+  "url": ""
+}

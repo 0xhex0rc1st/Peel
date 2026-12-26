@@ -1,0 +1,25 @@
+TransPort 127.0.0.1:9040
+DNSPort 127.0.0.1:9053
+SocksPort 127.0.0.1:9050 IsolateSOCKSAuth KeepAliveIsolateSOCKSAuth
+
+AutomapHostsOnResolve 1
+VirtualAddrNetworkIPv4 10.192.0.0/10
+
+AvoidDiskWrites 1
+
+# Guardrails: this machine is only ever a Tor client, never a relay/exit.
+ClientOnly 1
+ExitPolicy reject *:*
+# Refuse SOCKS requests that carry a raw IP (side effect: no IP literals over SOCKS).
+SafeSocks 1
+ClientUseIPv6 0
+
+
+# Filesystem permissions protect this endpoint from unprivileged local users.
+ControlSocket /run/tor/peel-control.sock RelaxDirModeCheck
+CookieAuthFile /run/tor/control.authcookie
+CookieAuthentication 1
+
+# Bridges and the exit country are managed by the panel button (peel-ctl),
+# which writes /etc/tor/torrc.d/10-bridge.conf and 20-exit.conf.
+%include /etc/tor/torrc.d/*.conf

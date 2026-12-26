@@ -1,0 +1,3 @@
+%sudo ALL=(root) NOPASSWD: /usr/local/sbin/peel-ctl new-route
+%sudo ALL=(root) NOPASSWD: /usr/local/sbin/peel-ctl set-bridge *, /usr/local/sbin/peel-ctl set-exit *, /usr/local/sbin/peel-ctl refresh-exits
+%sudo ALL=(root) NOPASSWD: /usr/local/sbin/peel-ctl set-mode tor
